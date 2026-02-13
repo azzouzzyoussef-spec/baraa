@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Proposal</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: absolute;
+      font-size: 30px;
+      color: red;
+      animation: float 8s linear infinite;
+      opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .frame {
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 50px;
+      text-align: center;
+      background: rgba(255,255,255,0.2);
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      color: crimson;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    button {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #yesBtn {
+      background: red;
+      color: white;
+    }
+    #noBtn {
+      background: gray;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts -->
+  <div class="heart" style="left:10%; animation-delay:0s;">❤️</div>
+  <div class="heart" style="left:30%; animation-delay:2s;">❤️</div>
+  <div class="heart" style="left:50%; animation-delay:4s;">❤️</div>
+  <div class="heart" style="left:70%; animation-delay:1s;">❤️</div>
+  <div class="heart" style="left:90%; animation-delay:3s;">❤️</div>
+   
+
+
+  <div class="frame">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+
+    function growButton(btn) {
+      let currentSize = parseFloat(window.getComputedStyle(btn).fontSize);
+      btn.style.fontSize = (currentSize + 15) + "px";
+      btn.style.transition = "transform 0.15s ease";
+      btn.style.transform = "scale(1.3)";
+      setTimeout(() => btn.style.transform = "scale(1)", 150);
+    }
+
+    noBtn.addEventListener("click", () => {
+      growButton(yesBtn);
+    });
+
+    yesBtn.addEventListener("click", () => {
+      growButton(yesBtn);
+      setTimeout(() => window.location.href = "video.html", 300);
+    });
+  </script>
+</body>
+</html>
+
